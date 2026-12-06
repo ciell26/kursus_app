@@ -1,0 +1,18 @@
+[
+  {
+    "id": "K001",
+    "jenis": "online",
+    "nama": "gym",
+    "tarif": 50000,
+    "kuota_maks": 12,
+    "kuota_tersisa": 11
+  },
+  {
+    "id": "K002",
+    "jenis": "reguler",
+    "nama": "music",
+    "tarif": 250000,
+    "kuota_maks": 25,
+    "kuota_tersisa": 24
+  }
+]
