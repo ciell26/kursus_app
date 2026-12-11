@@ -1,34 +1,12 @@
+from entitas import Admin, Peserta
 from tampilan.menu_admin import MenuAdmin
 from tampilan.menu_dasar import MenuDasar
 from tampilan.menu_peserta import MenuPeserta
 
 
-class AksesPeserta(MenuDasar):
-    JUDUL = "AKSES PESERTA"
-
-    def __init__(self, auth, kelas, pendaftaran, pembayaran):
-        self.__auth = auth
-        self.__kelas = kelas
-        self.__pendaftaran = pendaftaran
-        self.__pembayaran = pembayaran
-
-    def daftar_aksi(self):
-        return [("Login", self.__login),
-                ("Registrasi", self.__registrasi)]
-
-    def __login(self):
-        peserta = self.__auth.login_peserta(self.tanya("Email"), self.tanya("Password"))
-        MenuPeserta(peserta, self.__kelas, self.__pendaftaran, self.__pembayaran).jalankan()
-
-    def __registrasi(self):
-        peserta = self.__auth.registrasi(self.tanya("Nama"), self.tanya("Email"),
-                                         self.tanya("Password"))
-        return f"Registrasi berhasil: {peserta}\nSilakan login."
-
-
 class AplikasiCLI(MenuDasar):
-    # layar awal: pilih peran
-    JUDUL = "SISTEM MANAJEMEN KURSUS - PILIH PERAN"
+    # layar awal: login terpadu dan registrasi peserta
+    JUDUL = "SISTEM MANAJEMEN KURSUS"
     LABEL_KELUAR = "Keluar aplikasi"
 
     def __init__(self, auth, kelas, pendaftaran, pembayaran):
@@ -38,17 +16,31 @@ class AplikasiCLI(MenuDasar):
         self.__pembayaran = pembayaran
 
     def daftar_aksi(self):
-        return [("Admin", self.__masuk_admin),
-                ("Peserta", self.__masuk_peserta)]
+        return [("Login", self.__login),
+                ("Registrasi Peserta", self.__registrasi)]
 
-    def __masuk_admin(self):
-        admin = self.__auth.login_admin(self.tanya("Username"), self.tanya("Password"))
-        MenuAdmin(admin, self.__auth, self.__kelas,
-                  self.__pendaftaran, self.__pembayaran).jalankan()
+    def __login(self):
+        pengguna = self.__auth.login(self.tanya("Username / Email"), self.tanya("Password"))
+        if isinstance(pengguna, Admin):
+            MenuAdmin(pengguna, self.__auth, self.__kelas,
+                      self.__pendaftaran, self.__pembayaran).jalankan()
+        else:
+            MenuPeserta(pengguna, self.__kelas,
+                        self.__pendaftaran, self.__pembayaran).jalankan()
 
-    def __masuk_peserta(self):
-        AksesPeserta(self.__auth, self.__kelas,
-                     self.__pendaftaran, self.__pembayaran).jalankan()
+    def __tanya_email_valid(self):
+        while True:
+            email = self.tanya("Email")
+            if Peserta.email_valid(email):
+                return email
+            print("[GAGAL] Format email tidak valid. Silakan masukkan email yang benar.")
+
+    def __registrasi(self):
+        nama = self.tanya("Nama")
+        email = self.__tanya_email_valid()
+        password = self.tanya("Password")
+        peserta = self.__auth.registrasi(nama, email, password)
+        return f"Registrasi berhasil: {peserta}\nSilakan login."
 
     def jalankan(self):
         try:

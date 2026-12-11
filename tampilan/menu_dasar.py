@@ -18,10 +18,10 @@ class MenuDasar(ABC):
         return input(f"{label}: ").strip()
 
     @staticmethod
-    def format_daftar(judul, daftar):
+    def format_daftar(judul, daftar, pesan_kosong="(belum ada data)"):
         baris = [f"\n--- {judul} ---"]
         if not daftar:
-            baris.append("(belum ada data)")
+            baris.append(pesan_kosong)
         for item in daftar:
             baris.append(str(item))   # memanggil __str__ milik masing-masing objek
         return "\n".join(baris)

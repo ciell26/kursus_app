@@ -42,8 +42,11 @@ class MenuPeserta(MenuDasar):
         return f"Pendaftaran dibatalkan: {pendaftaran}"
 
     def __lihat_pendaftaran(self):
-        return self.format_daftar("Pendaftaran Saya",
-                                  self.__pendaftaran.milik(self.__peserta.id))
+        return self.format_daftar(
+            "Pendaftaran Saya",
+            self.__pendaftaran.milik(self.__peserta.id),
+            "Belum terdaftar di kelas manapun.",
+        )
 
     def __lihat_pembayaran(self):
         return self.format_daftar("Riwayat Pembayaran Saya",

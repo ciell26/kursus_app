@@ -27,6 +27,12 @@ class Peserta(Pengguna):
     def boleh_akses(self, peserta_id):
         return self.id == peserta_id   # AB9
 
+    def cocok_login(self, identitas, password):
+        kunci = identitas.strip()
+        cocok_identitas = (kunci == self.nama
+                           or kunci.lower() == self.__email.lower())
+        return cocok_identitas and self.password == Pengguna.buat_hash(password)
+
     @staticmethod
     def email_valid(email):
         # contoh valid: nama@domain.com
