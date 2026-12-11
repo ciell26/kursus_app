@@ -22,14 +22,23 @@ class MenuAdmin(MenuDasar):
                 ("Lihat semua pembayaran", self.__lihat_pembayaran)]
 
     def __lihat_peserta(self):
+        nama_kelas = {k.id: k.nama for k in self.__kelas.semua()}
         baris = []
         for p in self.__auth.semua_peserta():
             aktif = [d for d in self.__pendaftaran.milik(p.id) if d.aktif]
             if not aktif:
-                status = "Belum terdaftar di kelas manapun"
+                baris.append(
+                    f"{p} | Terdaftar di kelas: - | Status: Belum terdaftar di kelas manapun"
+                )
             else:
-                status = ", ".join(f"{d.kelas_id} ({d.status})" for d in aktif)
-            baris.append(f"{p} | Status: {status}")
+                kelas_str = ", ".join(
+                    f"{nama_kelas.get(d.kelas_id, d.kelas_id)} [{d.kelas_id}]"
+                    for d in aktif
+                )
+                status_str = ", ".join(d.status for d in aktif)
+                baris.append(
+                    f"{p} | Terdaftar di kelas: {kelas_str} | Status: {status_str}"
+                )
         return self.format_daftar("Daftar Peserta", baris)
 
     def __tambah_kelas(self):

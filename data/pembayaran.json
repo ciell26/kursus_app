@@ -2,15 +2,8 @@
   {
     "id": "B001",
     "pendaftaran_id": "D001",
-    "metode": "tunai",
-    "biaya_kelas": 45000,
-    "biaya_admin": 0
-  },
-  {
-    "id": "B002",
-    "pendaftaran_id": "D002",
-    "metode": "transfer",
+    "metode": "ewallet",
     "biaya_kelas": 250000,
-    "biaya_admin": 2500
+    "biaya_admin": 5000
   }
 ]
